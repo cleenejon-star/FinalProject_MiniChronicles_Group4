@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://db7m3pnwhav00"]
+
+[ext_resource type="Script" uid="uid://dus2gnyn70grn" path="res://addons/dialogic/Modules/Condition/ui_condition_end.gd" id="1_sh52m"]
+
+[node name="Condition_End" type="HBoxContainer"]
+offset_right = 90.0
+offset_bottom = 23.0
+script = ExtResource("1_sh52m")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 2
+text = "End of condition X"
+
+[node name="AddElif" type="Button" parent="."]
+layout_mode = 2
+text = "Add Elif"
+
+[node name="AddElse" type="Button" parent="."]
+layout_mode = 2
+text = "Add Else"

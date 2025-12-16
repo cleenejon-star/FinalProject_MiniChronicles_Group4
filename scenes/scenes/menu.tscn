@@ -1,0 +1,362 @@
+[gd_scene load_steps=17 format=3 uid="uid://bbv3fb2bohvmk"]
+
+[ext_resource type="Script" uid="uid://ba7ajeyfoo5fd" path="res://scripts/menu.gd" id="1_eonwa"]
+[ext_resource type="Texture2D" uid="uid://bix5i4ofkont2" path="res://sprites/ui/button_background.png" id="2_a7a0u"]
+[ext_resource type="Script" uid="uid://b2q8sw1fdxjc3" path="res://scenes/scenes/sound_slider.gd" id="3_2x34s"]
+[ext_resource type="Texture2D" uid="uid://cyi3lw5t5xlls" path="res://sprites/nature/1.png" id="3_fp8mn"]
+[ext_resource type="AudioStream" uid="uid://clve1aap33nyi" path="res://music/Apple Cider.mp3" id="3_sgnn3"]
+[ext_resource type="Texture2D" uid="uid://qnp677smjkr2" path="res://sprites/nature/3.png" id="4_hyqcc"]
+[ext_resource type="Texture2D" uid="uid://djv2thib583cw" path="res://sprites/nature/4.png" id="5_3g124"]
+[ext_resource type="Texture2D" uid="uid://d3kwdptilgm6i" path="res://sprites/nature/2.png" id="6_fp8mn"]
+[ext_resource type="Theme" uid="uid://fgjwsxpwqfk4" path="res://theme.tres" id="6_ym6il"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hyqcc"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ie2yo"]
+texture = ExtResource("2_a7a0u")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 4.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(0, 0, 16, 16)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3g46m"]
+texture = ExtResource("2_a7a0u")
+texture_margin_left = 2.0
+texture_margin_top = 2.0
+texture_margin_right = 2.0
+texture_margin_bottom = 4.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+region_rect = Rect2(16, 0, 16, 16)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sgnn3"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sgnn3"]
+bg_color = Color(0.77, 0.77, 0.77, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qwtg0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fp8mn"]
+
+[node name="Menu" type="CanvasLayer"]
+layer = 2
+script = ExtResource("1_eonwa")
+
+[node name="Background" type="Node2D" parent="."]
+
+[node name="Sky" type="Parallax2D" parent="Background"]
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Sky"]
+texture_filter = 1
+texture = ExtResource("3_fp8mn")
+centered = false
+
+[node name="Clouds" type="Parallax2D" parent="Background"]
+repeat_size = Vector2(576, 0)
+autoscroll = Vector2(-25, 0)
+ignore_camera_scroll = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Clouds"]
+texture_filter = 1
+position = Vector2(2, 1)
+texture = ExtResource("6_fp8mn")
+centered = false
+
+[node name="Land" type="Parallax2D" parent="Background"]
+repeat_size = Vector2(576, 0)
+autoscroll = Vector2(-50, 0)
+ignore_camera_scroll = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Land"]
+texture_filter = 1
+position = Vector2(0, -36)
+texture = ExtResource("4_hyqcc")
+centered = false
+
+[node name="Grass" type="Parallax2D" parent="Background"]
+repeat_size = Vector2(576, 0)
+autoscroll = Vector2(-75, 0)
+ignore_camera_scroll = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Background/Grass"]
+texture_filter = 1
+position = Vector2(-1, -22)
+texture = ExtResource("5_3g124")
+centered = false
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_hyqcc")
+
+[node name="Title_container" type="VBoxContainer" parent="Control/PanelContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Control/PanelContainer/Title_container"]
+layout_mode = 2
+theme = ExtResource("6_ym6il")
+theme_override_colors/font_color = Color(1, 0.698039, 0.262745, 1)
+theme_override_colors/font_shadow_color = Color(0.188684, 0.103172, 0.0227368, 0.992157)
+theme_override_constants/line_spacing = 2
+theme_override_constants/shadow_outline_size = 9
+theme_override_font_sizes/font_size = 40
+text = "Mini Chronicles: 
+The Adventures of the Lost Kingdom"
+horizontal_alignment = 1
+
+[node name="Menu_buttons" type="VBoxContainer" parent="Control/PanelContainer/Title_container"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="StartButton" type="Button" parent="Control/PanelContainer/Title_container/Menu_buttons"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_focus_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_pressed_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_hover_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_disabled_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_outline_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_ie2yo")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_ie2yo")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_ie2yo")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_ie2yo")
+theme_override_styles/focus = SubResource("StyleBoxTexture_3g46m")
+text = "Start"
+
+[node name="SettingsButton" type="Button" parent="Control/PanelContainer/Title_container/Menu_buttons"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_focus_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_pressed_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_hover_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_disabled_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_outline_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_ie2yo")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_ie2yo")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_ie2yo")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_ie2yo")
+theme_override_styles/focus = SubResource("StyleBoxTexture_3g46m")
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="Control/PanelContainer/Title_container/Menu_buttons"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_focus_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_pressed_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_hover_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_disabled_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_outline_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_ie2yo")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_ie2yo")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_ie2yo")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_ie2yo")
+theme_override_styles/focus = SubResource("StyleBoxTexture_3g46m")
+text = "Quit"
+
+[node name="Version_label" type="Label" parent="Control"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -480.0
+offset_top = -13.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Version 11"
+horizontal_alignment = 2
+
+[node name="Settings" type="Panel" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -144.0
+offset_top = -73.0
+offset_right = 144.0
+offset_bottom = 65.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxEmpty_sgnn3")
+
+[node name="Settings_label" type="Label" parent="Settings"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 13.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="Sound_label" type="Label" parent="Settings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.23
+anchor_bottom = 0.23
+offset_top = -1.58001
+offset_right = 40.0
+offset_bottom = 24.42
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 25
+text = "Sounds"
+
+[node name="sound_slider" type="HSlider" parent="Settings/Sound_label"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.5
+anchor_right = 6.992
+anchor_bottom = 0.5
+offset_left = 32.0
+offset_top = -13.0
+offset_right = -71.68
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_sgnn3")
+max_value = 1.0
+step = 0.05
+value = 1.0
+script = ExtResource("3_2x34s")
+sound_bus_name = "Master"
+
+[node name="BackButton" type="Button" parent="Settings"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -31.0
+offset_top = -48.0
+offset_right = 33.0
+offset_bottom = -29.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_focus_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_pressed_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_hover_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_disabled_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_outline_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_ie2yo")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_ie2yo")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_3g46m")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_ie2yo")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxTexture_ie2yo")
+theme_override_styles/focus = SubResource("StyleBoxTexture_3g46m")
+text = "Back"
+
+[node name="Mute" type="CheckBox" parent="Settings"]
+layout_mode = 0
+offset_left = 216.0
+offset_top = 26.0
+offset_right = 272.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_focus_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_pressed_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_hover_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_disabled_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_colors/font_outline_color = Color(0.207843, 0.207843, 0.25098, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qwtg0")
+text = "Mute"
+icon_alignment = 1
+
+[node name="Fullscreen_label" type="Label" parent="Settings"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.23
+anchor_bottom = 0.23
+offset_left = 75.0
+offset_top = 24.26
+offset_right = 134.0
+offset_bottom = 50.260002
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 25
+text = "Fullscreen"
+
+[node name="Fullscreen_check" type="CheckButton" parent="Settings/Fullscreen_label"]
+layout_mode = 0
+offset_left = 64.0
+offset_right = 108.0
+offset_bottom = 24.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_fp8mn")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_sgnn3")
+autoplay = true
+
+[connection signal="pressed" from="Control/PanelContainer/Title_container/Menu_buttons/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="Control/PanelContainer/Title_container/Menu_buttons/SettingsButton" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Control/PanelContainer/Title_container/Menu_buttons/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="value_changed" from="Settings/Sound_label/sound_slider" to="Settings/Sound_label/sound_slider" method="_on_value_changed"]
+[connection signal="pressed" from="Settings/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="toggled" from="Settings/Mute" to="." method="_on_mute_toggled"]
+[connection signal="toggled" from="Settings/Fullscreen_label/Fullscreen_check" to="." method="_on_fullscreen_check_toggled"]

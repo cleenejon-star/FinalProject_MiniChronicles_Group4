@@ -1,0 +1,96 @@
+[gd_scene load_steps=13 format=3 uid="uid://bkm67v563ad6g"]
+
+[ext_resource type="Texture2D" uid="uid://by3nv5nvx0m2a" path="res://sprites/objects/small_house.png" id="1_ewfat"]
+[ext_resource type="PackedScene" uid="uid://cc66wljqilhbs" path="res://scenes/gateway.tscn" id="2_hf4ms"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwfov"]
+atlas = ExtResource("1_ewfat")
+region = Rect2(0, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hf4ms"]
+atlas = ExtResource("1_ewfat")
+region = Rect2(80, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1es4"]
+atlas = ExtResource("1_ewfat")
+region = Rect2(160, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xqr6q"]
+atlas = ExtResource("1_ewfat")
+region = Rect2(240, 0, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yvr67"]
+atlas = ExtResource("1_ewfat")
+region = Rect2(0, 80, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtw51"]
+atlas = ExtResource("1_ewfat")
+region = Rect2(80, 80, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_byuue"]
+atlas = ExtResource("1_ewfat")
+region = Rect2(160, 80, 80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ihgey"]
+atlas = ExtResource("1_ewfat")
+region = Rect2(240, 80, 80, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kp03f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwfov")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hf4ms")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d1es4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xqr6q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yvr67")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtw51")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_byuue")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ihgey")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5odb2"]
+
+[node name="Home" type="StaticBody2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_kp03f")
+autoplay = "default"
+frame_progress = 0.33242634
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(-2, 2)
+polygon = PackedVector2Array(-34, -21, 35, -21, 35, -4, 38, -4, 38, 19, 31, 18.7656, 31, 32, -34, 32, -34, 3.375)
+
+[node name="Gateway" parent="." instance=ExtResource("2_hf4ms")]
+position = Vector2(-7, 37)
+gateway_tag = "Home"
+destination_scene_tag = "Home"
+destination_gateway_tag = "Home"
+
+[node name="Spawnpoint" parent="Gateway" index="0"]
+position = Vector2(-6, 13)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gateway"]
+position = Vector2(-6, -8)
+shape = SubResource("RectangleShape2D_5odb2")
+
+[editable path="Gateway"]

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cjirax1po5b5k"
+path="res://.godot/imported/Mega Man (NES) Music - Ending Theme.mp3-2fadbd6e51ee7b8367584b15626dd0b5.mp3str"
+
+[deps]
+
+source_file="res://music/Mega Man (NES) Music - Ending Theme.mp3"
+dest_files=["res://.godot/imported/Mega Man (NES) Music - Ending Theme.mp3-2fadbd6e51ee7b8367584b15626dd0b5.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

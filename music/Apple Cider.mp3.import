@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://clve1aap33nyi"
+path="res://.godot/imported/Apple Cider.mp3-2d95928b9264d6629a41c16c70c1c648.mp3str"
+
+[deps]
+
+source_file="res://music/Apple Cider.mp3"
+dest_files=["res://.godot/imported/Apple Cider.mp3-2d95928b9264d6629a41c16c70c1c648.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

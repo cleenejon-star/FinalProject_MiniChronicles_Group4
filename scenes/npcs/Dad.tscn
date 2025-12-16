@@ -1,0 +1,70 @@
+[gd_scene load_steps=11 format=3 uid="uid://bc2mp1rmvuhxo"]
+
+[ext_resource type="Texture2D" uid="uid://kgdofxe8pmnu" path="res://sprites/npcs/Dad.png" id="1_75n51"]
+[ext_resource type="Texture2D" uid="uid://bw07yeo0u0xcg" path="res://sprites/shadows/shadow-medium.png" id="2_gtdll"]
+[ext_resource type="PackedScene" uid="uid://882udm2y568" path="res://scenes/dialog_interactable.tscn" id="3_2ftio"]
+[ext_resource type="Resource" uid="uid://667a74suh8p8" path="res://dialogic/timelines/Dad.dtl" id="4_75n51"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gtdll"]
+atlas = ExtResource("1_75n51")
+region = Rect2(0, 0, 24, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ftio"]
+atlas = ExtResource("1_75n51")
+region = Rect2(24, 0, 24, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bk8pg"]
+atlas = ExtResource("1_75n51")
+region = Rect2(48, 0, 24, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rt0r4"]
+atlas = ExtResource("1_75n51")
+region = Rect2(72, 0, 24, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k2ood"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gtdll")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ftio")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bk8pg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rt0r4")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ejkg5"]
+radius = 4.0
+
+[node name="Dad" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 9
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -9)
+sprite_frames = SubResource("SpriteFrames_k2ood")
+animation = &"idle"
+autoplay = "idle"
+frame = 3
+frame_progress = 0.81130016
+flip_h = true
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = -1
+texture = ExtResource("2_gtdll")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_ejkg5")
+
+[node name="DialogInteractable" parent="." instance=ExtResource("3_2ftio")]
+position = Vector2(-1, -6)
+timeline = ExtResource("4_75n51")

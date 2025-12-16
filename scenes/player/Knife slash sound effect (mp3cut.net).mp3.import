@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bbojukpadp3al"
+path="res://.godot/imported/Knife slash sound effect (mp3cut.net).mp3-32996f474f2cdd9d893d888027da82cd.mp3str"
+
+[deps]
+
+source_file="res://scenes/player/Knife slash sound effect (mp3cut.net).mp3"
+dest_files=["res://.godot/imported/Knife slash sound effect (mp3cut.net).mp3-32996f474f2cdd9d893d888027da82cd.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

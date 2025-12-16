@@ -1,0 +1,46 @@
+[gd_scene load_steps=3 format=3 uid="uid://b1u45kpp70or2"]
+
+[ext_resource type="Script" uid="uid://btpeqq8rykgdr" path="res://scenes/End Credits/GodotCredits.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://cjirax1po5b5k" path="res://music/Mega Man (NES) Music - Ending Theme.mp3" id="2_0o1dv"]
+
+[node name="Credits" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="VideoPlayer" type="VideoStreamPlayer" parent="."]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+speed_scale = 5.0
+autoplay = true
+expand = true
+
+[node name="CreditsContainer" type="Control" parent="."]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Line" type="Label" parent="CreditsContainer"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 625.0
+offset_bottom = 648.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_0o1dv")
+autoplay = true

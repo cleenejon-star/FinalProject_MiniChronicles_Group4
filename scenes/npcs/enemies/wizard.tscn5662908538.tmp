@@ -1,0 +1,291 @@
+[gd_scene load_steps=40 format=3 uid="uid://ma2sh4noq1l4"]
+
+[ext_resource type="Script" uid="uid://dmn41ply38w2m" path="res://scripts/npc/enemy/wizard.gd" id="1_ovxpx"]
+[ext_resource type="Script" uid="uid://be6keo76cko6d" path="res://scripts/item.gd" id="2_8c5ph"]
+[ext_resource type="PackedScene" uid="uid://b3yipyofqi3qj" path="res://scenes/npcs/enemies/fireball.tscn" id="2_kpjwm"]
+[ext_resource type="Resource" uid="uid://c2fvxoxo4mcls" path="res://resources/items/heart.tres" id="3_lj2b2"]
+[ext_resource type="PackedScene" uid="uid://cm3ij7217ujya" path="res://scenes/npcs/enemies/wizard_weapon.tscn" id="4_842my"]
+[ext_resource type="PackedScene" uid="uid://cba4i5d7nfedg" path="res://scenes/npcs/enemies/fungant.tscn" id="4_icsqa"]
+[ext_resource type="Material" uid="uid://cdoqdu3ds8cs2" path="res://shaders/hit_flash_material.tres" id="5_r8d20"]
+[ext_resource type="PackedScene" uid="uid://byo8ilc8pecq3" path="res://scenes/npcs/enemies/fungiant.tscn" id="5_y52ug"]
+[ext_resource type="PackedScene" uid="uid://c623c11g4iii0" path="res://scenes/npcs/enemies/gnome.tscn" id="6_bjx3t"]
+[ext_resource type="Texture2D" uid="uid://d10ft32i7bqgr" path="res://sprites/npcs/enemies/wizard.png" id="7_fpn50"]
+[ext_resource type="Texture2D" uid="uid://bw07yeo0u0xcg" path="res://sprites/shadows/shadow-medium.png" id="7_u0cct"]
+[ext_resource type="Script" uid="uid://cxo84pi8blyqe" path="res://scripts/npc/state_machine.gd" id="8_8y15u"]
+[ext_resource type="Script" uid="uid://cr7v5gm1xnru8" path="res://scripts/npc/enemy/wizard_idle.gd" id="10_ctjpd"]
+[ext_resource type="Script" uid="uid://3bqg1jjal6x1" path="res://scripts/npc/enemy/wizard_chase.gd" id="11_bb25e"]
+[ext_resource type="Script" uid="uid://dkimn2foc2g44" path="res://scripts/npc/enemy/enemy_attack.gd" id="11_y4tow"]
+[ext_resource type="Script" uid="uid://d1wdm1qaogxu3" path="res://scripts/npc/enemy/wizard_return.gd" id="13_101dk"]
+[ext_resource type="Script" uid="uid://dh72h7pdec5gj" path="res://scripts/npc/enemy/enemy_dead.gd" id="13_s658v"]
+[ext_resource type="Script" uid="uid://cvnj5s7i46uq4" path="res://scripts/health.gd" id="14_yvg14"]
+[ext_resource type="PackedScene" uid="uid://chf5u01jh6n8u" path="res://scenes/health_bar.tscn" id="15_bpv7u"]
+[ext_resource type="Script" uid="uid://c6bgosp08156h" path="res://scripts/hurtbox.gd" id="16_27qhd"]
+[ext_resource type="Script" uid="uid://caw0gvywmok03" path="res://scenes/npcs/enemies/attk_fireball.gd" id="18_tdccx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2my0r"]
+atlas = ExtResource("7_fpn50")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pc3oj"]
+atlas = ExtResource("7_fpn50")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u78uk"]
+atlas = ExtResource("7_fpn50")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lkeaa"]
+atlas = ExtResource("7_fpn50")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bf1ji"]
+atlas = ExtResource("7_fpn50")
+region = Rect2(0, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yki1q"]
+atlas = ExtResource("7_fpn50")
+region = Rect2(32, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mxtuk"]
+atlas = ExtResource("7_fpn50")
+region = Rect2(64, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gj0wt"]
+atlas = ExtResource("7_fpn50")
+region = Rect2(96, 320, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gdddu"]
+atlas = ExtResource("7_fpn50")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8mbd0"]
+atlas = ExtResource("7_fpn50")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xjsf5"]
+atlas = ExtResource("7_fpn50")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xn4t7"]
+atlas = ExtResource("7_fpn50")
+region = Rect2(96, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lbpu1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2my0r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pc3oj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u78uk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lkeaa")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bf1ji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yki1q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mxtuk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gj0wt")
+}],
+"loop": false,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2my0r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pc3oj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u78uk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lkeaa")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gdddu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8mbd0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xjsf5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xn4t7")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2kkay"]
+radius = 4.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_c50g5"]
+radius = 4.0
+height = 14.0
+
+[sub_resource type="Animation" id="Animation_lcyvg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_xopey"]
+resource_name = "hit_flash"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:material:shader_parameter/enabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_78mvk"]
+_data = {
+&"RESET": SubResource("Animation_lcyvg"),
+&"hit_flash": SubResource("Animation_xopey")
+}
+
+[node name="Wizard" type="CharacterBody2D"]
+script = ExtResource("1_ovxpx")
+fireball_scene = ExtResource("2_kpjwm")
+drop_items = Array[ExtResource("2_8c5ph")]([ExtResource("3_lj2b2")])
+wave_enemies = Array[Resource]([ExtResource("4_icsqa"), ExtResource("5_y52ug"), ExtResource("6_bjx3t")])
+
+[node name="Weapon" parent="." instance=ExtResource("4_842my")]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+material = ExtResource("5_r8d20")
+position = Vector2(0, -12)
+sprite_frames = SubResource("SpriteFrames_lbpu1")
+animation = &"attack"
+autoplay = "idle"
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = -1
+texture = ExtResource("7_u0cct")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5)
+shape = SubResource("CircleShape2D_2kkay")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 96.0
+offset_top = 24.0
+offset_right = -96.0
+offset_bottom = -230.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HealthBar" parent="CanvasLayer/VBoxContainer" instance=ExtResource("15_bpv7u")]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="NameLabel" type="Label" parent="CanvasLayer/VBoxContainer/HealthBar"]
+layout_mode = 0
+offset_top = -24.0
+offset_right = 288.0
+offset_bottom = -3.0
+theme_override_colors/font_color = Color(0.990932, 0.990981, 0.993069, 1)
+theme_override_font_sizes/font_size = 25
+text = "BALTAZAR THE WIZARD"
+horizontal_alignment = 1
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("8_8y15u")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("10_ctjpd")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("11_bb25e")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("11_y4tow")
+
+[node name="Return" type="Node" parent="StateMachine"]
+script = ExtResource("13_101dk")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("13_s658v")
+
+[node name="AttkFireball" type="Node" parent="StateMachine"]
+script = ExtResource("18_tdccx")
+
+[node name="Timer" type="Timer" parent="StateMachine/AttkFireball"]
+wait_time = 3.0
+autostart = true
+
+[node name="Health" type="Node" parent="." node_paths=PackedStringArray("health_bar")]
+script = ExtResource("14_yvg14")
+health_bar = NodePath("../CanvasLayer/VBoxContainer/HealthBar")
+MAX_HEALTH = 18
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("16_27qhd")
+health = NodePath("../Health")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -7)
+shape = SubResource("CapsuleShape2D_c50g5")
+
+[node name="HitFlashAnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_78mvk")
+}
+
+[node name="RespawnTimer" type="Timer" parent="."]
+
+[node name="FireballSpawn" type="Marker2D" parent="."]
+position = Vector2(8, -6)
+
+[connection signal="timeout" from="StateMachine/AttkFireball/Timer" to="StateMachine/AttkFireball" method="_on_timer_timeout"]
